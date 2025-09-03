@@ -1,0 +1,57 @@
+
+# class
+class Smartphone:
+    def __init__(self, brand, model, storage_gb):
+        self.brand = brand
+        self.model = model
+        self.storage_gb = storage_gb
+        self.__battery_level = 100  # Encapsulated attribute
+
+    def call(self, contact):
+        print(f"{self.brand} {self.model} is calling {contact}...")
+
+    def charge(self):
+        self.__battery_level = 100
+        print(f"{self.model} is fully charged.")
+
+    def get_battery_level(self):
+        return self.__battery_level
+
+    def use(self, hours):
+        usage = hours * 10
+        self.__battery_level = max(0, self.__battery_level - usage)
+        print(f"{self.model} used for {hours} hour(s). Battery now at {self.__battery_level}%.")
+
+
+# sub class
+class SmartphoneWithCamera(Smartphone):
+    def __init__(self, brand, model, storage_gb, camera_megapixels):
+        super().__init__(brand, model, storage_gb)
+        self.camera_megapixels = camera_megapixels
+
+    def take_photo(self):
+        print(f"{self.model} takes a stunning {self.camera_megapixels}MP photo!")
+
+    def call(self, contact):  # Polymorphism: overrides base method
+        print(f"{self.model} starts a video call with {contact} using its {self.camera_megapixels}MP front camera.")
+
+
+class Vehicle:
+    def move(self):
+        print("This vehicle is moving.")
+
+class Car(Vehicle):
+    def move(self):
+        print("🚗 Car is driving on the road.")
+
+class Plane(Vehicle):
+    def move(self):
+        print("✈️ Plane is flying through the sky.")
+
+class Bicycle(Vehicle):
+    def move(self):
+        print("🚲 Bicycle is pedaling down the trail.")
+
+class Boat(Vehicle):
+    def move(self):
+        print("🚤 Boat is sailing across the water.")
